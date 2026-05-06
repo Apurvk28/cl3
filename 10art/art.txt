@@ -1,0 +1,268 @@
+What is Neural Style Transfer?
+
+Neural Style Transfer (NST) is a:
+
+Deep Learning
+image processing technique
+
+that combines:
+
+Content of one image
+Style of another image
+
+to create:
+
+artistic image output
+Main Idea
+
+Example:
+
+Image Type	Example
+Content Image	Your photo
+Style Image	Painting
+Output Image	Artistic version of your photo
+Real Life Example
+
+Suppose:
+
+Content image = your selfie
+Style image = Van Gogh painting
+
+Output:
+
+your selfie painted in Van Gogh style
+Deep Learning Used Here
+
+NST uses:
+
+Convolutional Neural Network
+
+CNN extracts:
+
+textures
+edges
+colors
+patterns
+
+from images.
+
+Working Flow
+Content Image
+        ↓
+Extract Content Features
+        ↓
+Style Image
+        ↓
+Extract Style Features
+        ↓
+CNN Combines Both
+        ↓
+Stylized Artistic Image
+Code Explanation Step-by-Step
+STEP 1: Import Libraries
+import tensorflow as tf
+
+TensorFlow framework for deep learning.
+
+import tensorflow_hub as hub
+
+Loads pre-trained deep learning models.
+
+import matplotlib.pyplot as plt
+
+Used for displaying images.
+
+from PIL import Image
+
+Used for image processing.
+
+STEP 2: Load Image Function
+def load_image(image_path):
+
+Loads image from computer.
+
+Resize Image
+img.resize((256, 256))
+
+Resizes image to:
+
+256 × 256
+
+because model requires fixed size.
+
+Normalize Pixel Values
+img = img / 255.0
+
+Converts:
+
+0–255 → 0–1
+
+Neural networks work better with normalized values.
+Add Batch Dimension
+img = img[np.newaxis, :]
+
+CNN expects:
+
+(batch, height, width, channels)
+STEP 3: Load Content Image
+content_image = load_image("content.jpg")
+
+Content image:
+
+structure/object preserved
+
+Example:
+
+person
+building
+landscape
+STEP 4: Load Style Image
+style_image = load_image("style.jpg")
+
+Style image:
+
+artistic texture source
+
+Example:
+
+painting
+sketch
+watercolor
+STEP 5: Load Pre-trained Model
+model = hub.load(...)
+
+Loads Google Magenta style transfer model.
+
+This model already learned:
+
+feature extraction
+artistic style mapping
+
+No training needed.
+
+STEP 6: Apply Style Transfer
+stylized_image = model(...)
+
+Most important step.
+
+The model:
+
+extracts content features
+extracts style features
+combines both
+Mathematical Concepts
+
+NST minimizes two losses.
+
+1. Content Loss
+
+Maintains original structure.
+
+L
+content
+	​
+
+=∑(F−P)
+2
+
+2. Style Loss
+
+Maintains artistic style.
+
+L
+style
+	​
+
+=∑(G−A)
+2
+
+Total Loss
+
+L
+total
+	​
+
+=αL
+content
+	​
+
++βL
+style
+	​
+
+
+Where:
+
+α controls content importance
+β controls style importance
+STEP 7: Display Images
+plt.imshow(stylized_image[0])
+
+Displays artistic output image.
+
+Sample Output
+Content Image	Style Image	Final Output
+Human face	Oil painting	Artistic portrait
+Applications
+1. Digital Art
+AI-generated paintings.
+
+2. Social Media Filters
+Artistic image filters.
+
+3. Gaming
+Stylized graphics.
+
+4. Film Industry
+Visual effects and animation.
+
+Advantages
+1. Automatic Artistic Creation
+AI creates art automatically.
+
+2. Uses Deep Learning
+Learns complex visual patterns.
+
+3. Creative Image Generation
+Useful in design/media industry.
+
+Important Terms
+1. Content Image
+Image structure to preserve.
+
+2. Style Image
+Image texture/style source.
+
+3. CNN
+Convolutional Neural Network.
+
+4. Feature Extraction
+Extracting patterns/textures from image.
+
+Viva Questions
+What is Neural Style Transfer?
+Technique that combines content and artistic style of two images.
+
+Which deep learning model is used?
+Convolutional Neural Network (CNN).
+
+What is content image?
+Image whose structure is preserved.
+
+What is style image?
+Image whose artistic texture is transferred.
+
+Why TensorFlow Hub is used?
+To load pre-trained style transfer model.
+
+What is content loss?
+Measures structural difference.
+
+What is style loss?
+Measures artistic texture difference.
+
+What is benefit of NST?
+Automatic artistic image generation.
+
+Short Viva Answer
+“This program implements Neural Style Transfer using deep learning. A content image and a style image are passed to a pre-trained CNN model from TensorFlow Hub. The model extracts content and style features and generates a new artistic image by combining both images.”
