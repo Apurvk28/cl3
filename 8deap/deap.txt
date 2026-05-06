@@ -1,0 +1,428 @@
+What is DEAP?
+DEAP stands for:
+Distributed Evolutionary Algorithms in Python
+It is a Python framework used for:
+
+
+Genetic Algorithms
+
+
+Evolutionary Computing
+
+
+Optimization problems
+
+
+
+Main Objective
+This program uses:
+
+
+evolutionary algorithms
+
+
+population-based optimization
+
+
+to maximize:
+f(x)=x2f(x)=x^2f(x)=x2
+        .graphable-function-chartjs {
+          position: relative;
+          overflow: hidden;
+          touch-action: none;
+        }
+
+        .graphable-function-chartjs-tooltip {
+          position: absolute;
+          z-index: 1;
+          border-radius: 9px;
+          background: rgb(0 0 0 / 90%);
+          color: white;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 14px;
+          padding: 6px 12px;
+          text-align: center;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-guide {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          border-left: 1px dashed var(--border-heavy);
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-hover-point {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          margin-left: -4px;
+          margin-top: -4px;
+          border: 1.5px solid white;
+          border-radius: 9999px;
+          background: black;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-reset {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--border-light);
+          border-radius: 9999px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+          padding: 0;
+          transition: opacity 160ms ease, transform 160ms ease;
+        }
+      
+
+What are Evolutionary Algorithms?
+Algorithms inspired by:
+
+
+biological evolution
+
+
+They use:
+
+
+selection
+
+
+crossover
+
+
+mutation
+
+
+survival of fittest
+
+
+
+Working Flow
+Initial Population        ↓Fitness Evaluation        ↓Selection        ↓Crossover        ↓Mutation        ↓New Population        ↓Repeat
+
+Important Concepts
+Biological TermEvolutionary AlgorithmChromosomeIndividualPopulationGroup of solutionsFitnessSolution qualityMutationRandom changeCrossoverCombine parents
+
+Code Explanation Step-by-Step
+STEP 1: Import Libraries
+from deap import base, creator, tools, algorithms
+Imports DEAP modules.
+
+STEP 2: Fitness Function
+def fitness_function(individual):
+Calculates solution quality.
+Objective:
+f(x)=x2f(x)=x^2f(x)=x2
+        .graphable-function-chartjs {
+          position: relative;
+          overflow: hidden;
+          touch-action: none;
+        }
+
+        .graphable-function-chartjs-tooltip {
+          position: absolute;
+          z-index: 1;
+          border-radius: 9px;
+          background: rgb(0 0 0 / 90%);
+          color: white;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 14px;
+          padding: 6px 12px;
+          text-align: center;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-guide {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          border-left: 1px dashed var(--border-heavy);
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-hover-point {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          margin-left: -4px;
+          margin-top: -4px;
+          border: 1.5px solid white;
+          border-radius: 9999px;
+          background: black;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-reset {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--border-light);
+          border-radius: 9999px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+          padding: 0;
+          transition: opacity 160ms ease, transform 160ms ease;
+        }
+      
+Example:
+xFitness2452510100
+Higher fitness = better solution.
+
+STEP 3: Create Fitness Class
+creator.create(    "FitnessMax",
+Creates fitness type for:
+maximization problem
+
+STEP 4: Create Individual
+creator.create(    "Individual",    list,
+Each individual acts like chromosome.
+Example:
+[5]
+
+STEP 5: Toolbox
+toolbox = base.Toolbox()
+Toolbox stores:
+
+
+operators
+
+
+functions
+
+
+evolutionary components
+
+
+
+STEP 6: Attribute Generator
+random.randint(1, 10)
+Creates random gene values.
+Example:
+3, 7, 9
+
+STEP 7: Population Creation
+population = toolbox.population(n=10)
+Creates:
+10 individuals
+
+STEP 8: Fitness Evaluation
+fitnesses = list(map(toolbox.evaluate, population))
+Computes fitness for every individual.
+
+STEP 9: Selection
+tools.selTournament
+Tournament selection chooses:
+best individuals
+based on competition.
+
+Tournament Selection
+Example:
+
+
+randomly pick 3 individuals
+
+
+choose best among them
+
+
+
+STEP 10: Crossover
+toolbox.mate(child1, child2)
+Combines parent genes.
+Purpose:
+
+
+generate new offspring
+
+
+
+Crossover Probability
+if random.random() < 0.7
+70% chance of crossover.
+
+STEP 11: Mutation
+toolbox.mutate(mutant)
+Randomly changes genes.
+Purpose:
+
+
+increase diversity
+
+
+avoid local optimum
+
+
+
+Mutation Probability
+if random.random() < 0.2
+20% mutation chance.
+
+STEP 12: New Population
+population[:] = offspring
+Replaces old generation with new generation.
+
+STEP 13: Best Solution
+tools.selBest(population, 1)
+Finds best optimized solution.
+
+Sample Output
+Generation 1Individual: [3] Fitness: (9,)Individual: [8] Fitness: (64,)Individual: [10] Fitness: (100,)===== BEST SOLUTION =====Best Individual: [10]Best Fitness: (100,)
+
+What Makes DEAP Useful?
+1. Easy Evolutionary Programming
+Simplifies Genetic Algorithm implementation.
+
+2. Modular Framework
+Reusable operators.
+
+3. Distributed Processing
+Supports parallel execution.
+
+Applications
+
+
+Optimization
+
+
+Machine learning
+
+
+Scheduling
+
+
+Robotics
+
+
+Neural networks
+
+
+
+Important Terms
+1. Individual
+Candidate solution.
+
+2. Population
+Collection of individuals.
+
+3. Fitness
+Quality of solution.
+
+4. Selection
+Choosing best individuals.
+
+5. Mutation
+Random change in genes.
+
+6. Crossover
+Combining parent solutions.
+
+Viva Questions
+What is DEAP?
+Python framework for evolutionary algorithms.
+
+What are evolutionary algorithms?
+Optimization algorithms inspired by biological evolution.
+
+What is fitness function?
+Function used to evaluate solution quality.
+
+What is crossover?
+Combining two parent solutions.
+
+Why mutation is used?
+To maintain diversity.
+
+What is population?
+Group of candidate solutions.
+
+What is tournament selection?
+Selection method where best individual among random group is chosen.
+
+What is objective in this code?
+To maximize:
+f(x)=x2f(x)=x^2f(x)=x2
+        .graphable-function-chartjs {
+          position: relative;
+          overflow: hidden;
+          touch-action: none;
+        }
+
+        .graphable-function-chartjs-tooltip {
+          position: absolute;
+          z-index: 1;
+          border-radius: 9px;
+          background: rgb(0 0 0 / 90%);
+          color: white;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 14px;
+          padding: 6px 12px;
+          text-align: center;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-guide {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          border-left: 1px dashed var(--border-heavy);
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-hover-point {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          margin-left: -4px;
+          margin-top: -4px;
+          border: 1.5px solid white;
+          border-radius: 9999px;
+          background: black;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-reset {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--border-light);
+          border-radius: 9999px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+          padding: 0;
+          transition: opacity 160ms ease, transform 160ms ease;
+        }
+      
+
+Short Viva Answer
+“This program implements DEAP-based evolutionary optimization in Python. A population of individuals is created and evaluated using a fitness function. Genetic operators like selection, crossover, and mutation are applied over generations to evolve better solutions. The algorithm finally selects the individual with the highest fitness value.”
