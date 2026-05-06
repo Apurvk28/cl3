@@ -1,0 +1,283 @@
+What is Neural Style Transfer?
+
+Neural Style Transfer (NST) is a deep learning technique that:
+
+takes content from one image
+takes artistic style from another image
+combines both into a new artistic image
+
+Example:
+
+Content image → your photo
+Style image → Van Gogh painting
+Output → your photo painted in Van Gogh style
+Main Idea
+
+NST combines:
+
+Content of image
+Style of another image
+
+using:
+
+Deep Learning
+Convolutional Neural Network
+Working of Neural Style Transfer
+Content Image
+        ↓
+Extract Content Features
+        ↓
+Style Image
+        ↓
+Extract Style Features
+        ↓
+Combine Both Using CNN
+        ↓
+Generate Artistic Image
+What is Content Image?
+
+Image whose structure/object should remain same.
+
+Example:
+
+human face
+landscape
+building
+
+What is Style Image?
+
+Image whose artistic texture/colors/patterns are copied.
+
+Example:
+
+painting
+sketch
+abstract art
+Code Explanation Step-by-Step
+STEP 1: Import Libraries
+import tensorflow as tf
+
+TensorFlow framework for deep learning.
+
+import tensorflow_hub as hub
+
+Used to load pre-trained deep learning models.
+
+import matplotlib.pyplot as plt
+
+Used for displaying images.
+
+from PIL import Image
+
+Used for image processing.
+
+STEP 2: Load Image Function
+def load_image(path):
+
+Function loads image from system.
+
+Resize Image
+img.resize((256, 256))
+
+All images resized to:
+
+256 × 256
+
+because model expects fixed size.
+
+Normalize Image
+img = np.array(img) / 255.0
+
+Converts pixel values:
+
+0–255 → 0–1
+
+Better for neural network.
+
+Add Batch Dimension
+img = img[np.newaxis, :]
+
+CNN expects:
+
+(batch, height, width, channels)
+STEP 3: Load Images
+content_image = load_image("content.jpg")
+
+Loads main image.
+
+style_image = load_image("style.jpg")
+
+Loads artistic style image.
+
+STEP 4: Load Pre-trained Model
+model = hub.load(...)
+
+Loads Google Magenta pre-trained NST model.
+
+This model already knows:
+
+feature extraction
+style transfer
+
+No training required.
+
+STEP 5: Apply Style Transfer
+stylized_image = model(...)
+
+Most important step.
+
+Model:
+
+extracts content features
+extracts style features
+combines both
+Internal Working of CNN
+
+CNN extracts:
+
+edges
+textures
+colors
+shapes
+
+from images.
+
+Mathematical Concept
+
+NST minimizes two losses:
+
+1. Content Loss
+
+Maintains image structure.
+
+L
+content
+	​
+
+=∑(F−P)
+2
+
+2. Style Loss
+
+Maintains artistic texture.
+
+L
+style
+	​
+
+=∑(G−A)
+2
+
+Total Loss
+
+L
+total
+	​
+
+=αL
+content
+	​
+
++βL
+style
+	​
+
+
+Where:
+
+α controls content importance
+β controls style importance
+STEP 6: Display Output
+plt.imshow(stylized_image[0])
+
+Shows generated artistic image.
+
+Sample Result
+Content Image	Style Image	Output
+Person photo	Oil painting	Artistic portrait
+Applications of Neural Style Transfer
+1. Digital Art
+
+Generate artistic images.
+
+2. Photo Editing
+
+Apply painting styles.
+
+3. Gaming
+
+Stylized graphics generation.
+
+4. Film Industry
+
+Visual effects and animations.
+
+Advantages
+1. Automatic Art Generation
+
+Creates artwork using AI.
+
+2. Creative Applications
+
+Useful in design and media.
+
+3. Uses Deep Learning
+
+Learns complex image features.
+
+Important Concepts
+1. CNN (Convolutional Neural Network)
+
+Deep learning model used for image processing.
+
+2. Feature Extraction
+
+CNN extracts:
+
+textures
+shapes
+edges
+3. Content Representation
+
+Structure of original image.
+
+4. Style Representation
+
+Textures and artistic patterns.
+
+Viva Questions
+What is Neural Style Transfer?
+
+A deep learning technique that combines content and artistic style of two images.
+
+Which deep learning model is used?
+
+Convolutional Neural Network (CNN).
+
+What is content image?
+
+Image whose structure is preserved.
+
+What is style image?
+
+Image whose artistic texture is transferred.
+
+Why TensorFlow Hub is used?
+
+To load pre-trained style transfer model.
+
+What is content loss?
+
+Measures difference in image structure.
+
+What is style loss?
+
+Measures difference in artistic texture.
+
+What is benefit of NST?
+
+Automatic artistic image generation.
+
+Short Viva Answer
+
+“Neural Style Transfer is a deep learning technique that combines the content of one image with the artistic style of another image using Convolutional Neural Networks. In this program, TensorFlow Hub’s pre-trained model extracts content and style features and generates a stylized artistic image.”
