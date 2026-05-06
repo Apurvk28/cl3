@@ -1,0 +1,166 @@
+What This Program Does
+
+This program simulates how:
+
+requests come from clients
+load balancer distributes them
+servers process them
+
+Used in:
+
+Cloud Computing
+Web Servers
+Distributed Systems
+Data Centers
+What is Load Balancing?
+
+Load balancing means:
+
+distributing workload equally among servers
+preventing one server from overload
+Real Life Example
+
+Suppose:
+
+1 restaurant counter cannot handle all customers
+So customers are distributed among multiple counters
+
+Similarly:
+
+requests are distributed among servers
+Types of Algorithms Used
+1. Round Robin
+
+Requests assigned one by one in circular order.
+
+Example:
+
+Request1 → Server1
+Request2 → Server2
+Request3 → Server3
+Request4 → Server1
+Round Robin Formula
+
+Server=(Request Number)mod(Number of Servers)
+
+2. Least Connection
+
+Request goes to server having minimum load.
+
+Example:
+
+Server1 = 5 requests
+Server2 = 2 requests
+
+New request goes to Server2.
+
+3. Random Load Balancing
+
+Server selected randomly.
+
+Code Explanation
+Step 1: Create Servers
+servers = {
+    "Server-1": 0,
+    "Server-2": 0,
+    "Server-3": 0
+}
+
+Stores:
+
+server names
+current load
+
+Initial load = 0.
+
+Step 2: Generate Requests
+requests = [f"Request-{i}" for i in range(1, 11)]
+
+Creates:
+
+Request-1 to Request-10
+ROUND ROBIN EXPLANATION
+selected_server = server_names[i % len(server_names)]
+
+Most important line.
+
+Meaning
+
+If:
+
+3 servers available
+
+Then:
+
+Request	i % 3	Server
+1	0	Server1
+2	1	Server2
+3	2	Server3
+4	0	Server1
+
+Repeats cyclically.
+
+LEAST CONNECTION EXPLANATION
+selected_server = min(servers, key=servers.get)
+
+Finds server with minimum active connections/load.
+
+servers[selected_server] += 1
+
+Increases server load after assignment.
+
+RANDOM LOAD BALANCING
+random.choice(server_names)
+
+Randomly selects server.
+
+Sample Output
+===== ROUND ROBIN LOAD BALANCING =====
+Request-1 assigned to Server-1
+Request-2 assigned to Server-2
+Request-3 assigned to Server-3
+
+===== LEAST CONNECTION LOAD BALANCING =====
+Request-1 assigned to Server-1
+Current Server Loads:
+{'Server-1': 1, 'Server-2': 0, 'Server-3': 0}
+
+===== RANDOM LOAD BALANCING =====
+Request-1 assigned to Server-2
+Viva Questions
+What is Load Balancing?
+
+Distributing workload among multiple servers.
+
+Why Load Balancing is needed?
+Prevent overload
+Increase performance
+Improve availability
+Better resource utilization
+What is Round Robin?
+
+Requests distributed sequentially among servers.
+
+What is Least Connection?
+
+Requests assigned to least loaded server.
+
+What is benefit of load balancing?
+Faster response
+High availability
+Fault tolerance
+Scalability
+Where is load balancing used?
+Cloud Computing
+Web hosting
+Distributed systems
+Data centers
+What is server load?
+
+Number of active requests handled by server.
+
+Difference Between Round Robin and Least Connection
+Round Robin	Least Connection
+Cyclic assignment	Based on server load
+Simple	More efficient
+Ignores load	Checks load dynamically
