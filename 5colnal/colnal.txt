@@ -1,0 +1,361 @@
+What is Clonal Selection Algorithm?
+Clonal Selection Algorithm (CSA) is inspired by:
+
+
+human immune system
+
+
+It is part of:
+
+
+Artificial Immune System
+
+
+The algorithm works like:
+
+
+immune cells identify harmful antigens
+
+
+best immune cells are cloned
+
+
+mutations improve antibodies
+
+
+Similarly in CSA:
+
+
+best solutions are selected
+
+
+cloned
+
+
+mutated
+
+
+optimized repeatedly
+
+
+
+Main Objective
+Find best solution using:
+
+
+selection
+
+
+cloning
+
+
+mutation
+
+
+
+Working Principle
+Initial Population        ↓Fitness Evaluation        ↓Best Solution Selection        ↓Cloning        ↓Mutation        ↓New Population        ↓Repeat
+
+Problem Used Here
+We maximize:
+f(x)=x2f(x)=x^2f(x)=x2
+        .graphable-function-chartjs {
+          position: relative;
+          overflow: hidden;
+          touch-action: none;
+        }
+
+        .graphable-function-chartjs-tooltip {
+          position: absolute;
+          z-index: 1;
+          border-radius: 9px;
+          background: rgb(0 0 0 / 90%);
+          color: white;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 14px;
+          padding: 6px 12px;
+          text-align: center;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-guide {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          border-left: 1px dashed var(--border-heavy);
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-hover-point {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          margin-left: -4px;
+          margin-top: -4px;
+          border: 1.5px solid white;
+          border-radius: 9999px;
+          background: black;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-reset {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--border-light);
+          border-radius: 9999px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+          padding: 0;
+          transition: opacity 160ms ease, transform 160ms ease;
+        }
+      
+Higher value of:
+x²
+means better fitness.
+
+Code Explanation Step-by-Step
+STEP 1: Import Random Module
+import random
+Used for:
+
+
+random population
+
+
+mutation
+
+
+
+STEP 2: Fitness Function
+def fitness(x):    return x * x
+Fitness determines:
+
+
+how good a solution is
+
+
+Example:
+xFitness24525981
+Higher fitness is better.
+
+STEP 3: Initial Population
+population.append(random.randint(1, 10))
+Creates random solutions.
+Example:
+[2, 5, 8, 3, 7]
+
+STEP 4: Fitness Evaluation
+fit = fitness(individual)
+Calculates fitness for every individual.
+
+STEP 5: Best Individual Selection
+best_individual = population[best_index]
+Selects solution with highest fitness.
+
+STEP 6: Cloning
+clones.append(best_individual)
+Creates copies of best solution.
+Example:
+Best = 9Clones = [9, 9, 9]
+Purpose:
+
+
+exploit best solution
+
+
+
+STEP 7: Mutation
+mutation = random.randint(-2, 2)
+Adds small random change.
+Example:
+9 → 109 → 89 → 11
+Purpose:
+
+
+create diversity
+
+
+explore new solutions
+
+
+
+STEP 8: Create New Population
+population.extend(mutated_clones)
+Adds mutated clones to population.
+
+Sorting Population
+population = sorted(    population,    key=fitness,    reverse=True)
+Best fitness values come first.
+
+STEP 9: Keep Best Individuals
+population = population[:population_size]
+Removes weak solutions.
+Only best survive.
+
+Final Output
+best_solution = max(population, key=fitness)
+Displays best optimized value.
+
+Sample Output
+Initial Population:[2, 5, 8, 3, 7]Generation 1Best Individual: 8Clones:[8, 8, 8]Mutated Clones:[9, 7, 10]New Population:[10, 9, 8, 7, 7]
+
+Real-Life Analogy
+Human immune system:
+
+
+best antibodies multiply
+
+
+mutations improve immunity
+
+
+Similarly:
+
+
+best solutions cloned
+
+
+mutations improve solutions
+
+
+
+Advantages
+1. Good Optimization
+Finds better solutions iteratively.
+
+2. Avoids Local Optimum
+Mutation helps exploration.
+
+3. Adaptive Nature
+Inspired by biological immune system.
+
+Applications
+
+
+Machine learning
+
+
+Optimization problems
+
+
+Pattern recognition
+
+
+Robotics
+
+
+Scheduling
+
+
+
+Important Concepts
+1. Antibody
+Candidate solution.
+
+2. Antigen
+Problem to solve.
+
+3. Cloning
+Copying best solutions.
+
+4. Mutation
+Small random changes.
+
+5. Fitness
+Quality of solution.
+
+Viva Questions
+What is Clonal Selection Algorithm?
+Optimization algorithm inspired by human immune system.
+
+What is cloning?
+Creating copies of best solutions.
+
+Why mutation is used?
+To create diversity and improve solutions.
+
+What is fitness function?
+Function that measures solution quality.
+
+What is population?
+Collection of candidate solutions.
+
+What is objective in this code?
+To maximize:
+f(x)=x2f(x)=x^2f(x)=x2
+        .graphable-function-chartjs {
+          position: relative;
+          overflow: hidden;
+          touch-action: none;
+        }
+
+        .graphable-function-chartjs-tooltip {
+          position: absolute;
+          z-index: 1;
+          border-radius: 9px;
+          background: rgb(0 0 0 / 90%);
+          color: white;
+          font-size: 11px;
+          font-weight: 600;
+          line-height: 14px;
+          padding: 6px 12px;
+          text-align: center;
+          white-space: nowrap;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-guide {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          border-left: 1px dashed var(--border-heavy);
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-hover-point {
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          margin-left: -4px;
+          margin-top: -4px;
+          border: 1.5px solid white;
+          border-radius: 9999px;
+          background: black;
+          pointer-events: none;
+        }
+
+        .graphable-function-chartjs-reset {
+          position: absolute;
+          left: 12px;
+          bottom: 12px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          border: 1px solid var(--border-light);
+          border-radius: 9999px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+          padding: 0;
+          transition: opacity 160ms ease, transform 160ms ease;
+        }
+      
+
+Difference Between GA and CSA
+Genetic AlgorithmClonal SelectionUses crossoverUses cloningInspired by evolutionInspired by immune systemPopulation-basedAntibody-based
+
+Short Viva Answer
+“This program implements the Clonal Selection Algorithm inspired by the biological immune system. Random solutions are generated and evaluated using a fitness function. The best solution is selected, cloned, and mutated to create improved solutions. This process repeats over generations to obtain the optimal solution.”
