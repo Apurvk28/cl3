@@ -1,0 +1,321 @@
+What This RPC Factorial Program Is About
+This program is a simple Distributed Application using RPC (Remote Procedure Call).
+The main idea is:
+
+
+The client sends a number to the server
+
+
+The server performs computation (factorial)
+
+
+The server sends the answer back
+
+
+Client displays the result
+
+
+Instead of calculating factorial on the client machine, computation happens remotely on the server.
+
+First Understand the Big Picture
+What is a Distributed Application?
+A distributed application is an application where:
+
+
+Different parts of program run on different systems/processes
+
+
+They communicate through a network
+
+
+Here:
+
+
+Client program runs separately
+
+
+Server program runs separately
+
+
+Both communicate using RPC
+
+
+
+What is RPC?
+RPC means Remote Procedure Call.
+Normally:
+factorial(5)
+calls a local function.
+But in RPC:
+client.factorial(5)
+looks local but actually:
+
+
+request goes over network
+
+
+server executes function
+
+
+result comes back
+
+
+So RPC allows calling remote functions as if they are local functions.
+
+Real Life Example
+Think of Swiggy/Zomato.
+
+
+Customer places order → Client
+
+
+Restaurant prepares food → Server
+
+
+Food delivered back → Response
+
+
+Similarly:
+
+
+Client sends number
+
+
+Server calculates factorial
+
+
+Server returns answer
+
+
+
+Flow of This Program
+Client → Sends Number → ServerServer → Calculates Factorial → Sends Result BackClient → Displays Result
+
+Now Understand Server Code Line by Line
+SERVER PROGRAM
+from xmlrpc.server import SimpleXMLRPCServer
+What this does?
+Imports XML-RPC server module.
+This module helps us create an RPC server.
+
+import math
+Imports math library for factorial function.
+
+def factorial(n):
+Defines factorial function.
+This function will run on server side.
+
+if n < 0:    return "Factorial not possible for negative numbers"
+Checks invalid input.
+Because factorial of negative numbers is not defined.
+
+return math.factorial(n)
+Uses built-in factorial function.
+Example:
+
+
+5! = 5 × 4 × 3 × 2 × 1
+
+
+Result = 120
+
+
+
+server = SimpleXMLRPCServer(("localhost", 8000))
+Creates RPC server.
+Meaning:
+
+
+localhost → same computer
+
+
+8000 → port number
+
+
+Port is like a communication gate.
+
+print("RPC Server Running on Port 8000...")
+Displays server status.
+
+server.register_function(factorial, "factorial")
+Registers function with server.
+Meaning:
+Client can now access this function remotely using name "factorial".
+
+server.serve_forever()
+Keeps server running continuously.
+Without this line server would stop immediately.
+
+CLIENT PROGRAM
+Now understand client code.
+
+import xmlrpc.client
+Imports XML-RPC client module.
+Used to connect to RPC server.
+
+client = xmlrpc.client.ServerProxy("http://localhost:8000/")
+Creates connection with server.
+Meaning:
+
+
+localhost → server address
+
+
+8000 → server port
+
+
+ServerProxy acts like remote server object.
+
+num = int(input("Enter a number: "))
+Takes number input from user.
+
+result = client.factorial(num)
+MOST IMPORTANT LINE.
+Looks like local function call.
+But actually:
+
+
+Request sent to server
+
+
+Server calculates factorial
+
+
+Result returned
+
+
+This is RPC.
+
+print("Factorial =", result)
+Displays output received from server.
+
+Complete Execution Flow
+Suppose user enters 5.
+
+Step 1: Client Input
+Enter a number: 5
+
+Step 2: RPC Request
+Client sends request:
+factorial(5)
+to server.
+
+Step 3: Server Processing
+Server executes:
+math.factorial(5)
+Result = 120
+
+Step 4: Response Sent
+Server sends:
+120
+back to client.
+
+Step 5: Client Output
+Factorial = 120
+
+Important Concepts for Viva
+1. Client
+Program requesting service.
+Here:
+Client sends number.
+
+2. Server
+Program providing service.
+Here:
+Server calculates factorial.
+
+3. Port Number
+Communication endpoint.
+Here:
+Port = 8000
+
+4. localhost
+Means same machine/system.
+
+5. XML-RPC
+Protocol used for communication between client and server.
+Converts data into XML format.
+
+6. Remote Computation
+Computation performed on another machine/server.
+
+Why RPC is Used?
+
+
+Easy communication
+
+
+Distributed computing
+
+
+Remote execution
+
+
+Client doesn’t need heavy computation
+
+
+
+Advantages
+
+
+Simple architecture
+
+
+Remote functions look local
+
+
+Platform independent
+
+
+Reusable services
+
+
+
+Limitations
+
+
+Network dependency
+
+
+Slower than local calls
+
+
+Server failure affects client
+
+
+
+Very Important Viva Questions
+What is factorial?
+Product of all positive integers from 1 to n.
+Example:
+5! = 5 × 4 × 3 × 2 × 1 = 120
+
+Why is this called distributed application?
+Because:
+
+
+Client and server run separately
+
+
+Communication happens through network
+
+
+
+What is the role of server?
+Server performs factorial calculation.
+
+What is the role of client?
+Client sends input and receives result.
+
+What is RPC in one line?
+RPC allows calling remote functions like local functions.
+
+What happens if server is not running?
+Client connection fails.
+Because no service is available on port 8000.
+
+Difference Between Normal Function Call and RPC
+Normal FunctionRPCRuns locallyRuns remotelyFasterNetwork delay possibleSame processDifferent systems/processes
+
+Short Viva Explanation (2-Minute Answer)
+“This program demonstrates Remote Procedure Call using Python XML-RPC. The client sends an integer to the server. The server remotely executes factorial computation and returns the result back to the client. The server uses SimpleXMLRPCServer and the client uses ServerProxy for communication. Since client and server run independently and communicate through network, it is called a distributed application.”
