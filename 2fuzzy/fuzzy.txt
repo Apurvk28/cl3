@@ -1,0 +1,188 @@
+Explanation of the Code
+1. Defining Fuzzy Sets
+A = {'x1': 0.2, 'x2': 0.5, 'x3': 0.7}
+B = {'x1': 0.6, 'x2': 0.4, 'x3': 0.8}
+
+Fuzzy sets store:
+
+element name
+membership value between 0 and 1
+
+Example:
+
+x1 belongs to set A with membership 0.2
+2. Union Operation
+
+μ
+A∪B
+	​
+
+(x)=max(μ
+A
+	​
+
+(x),μ
+B
+	​
+
+(x))
+
+Code:
+
+union[key] = max(A[key], B[key])
+
+Takes maximum membership value.
+
+Example:
+
+max(0.2, 0.6) = 0.6
+3. Intersection Operation
+
+μ
+A∩B
+	​
+
+(x)=min(μ
+A
+	​
+
+(x),μ
+B
+	​
+
+(x))
+
+Code:
+
+intersection[key] = min(A[key], B[key])
+
+Takes minimum membership value.
+
+4. Complement Operation
+
+μ
+A
+c
+	​
+
+(x)=1−μ
+A
+	​
+
+(x)
+
+Code:
+
+complement_A[key] = 1 - A[key]
+
+Subtract membership from 1.
+
+Example:
+
+1 - 0.2 = 0.8
+5. Difference Operation
+
+μ
+A−B
+	​
+
+(x)=min(μ
+A
+	​
+
+(x),1−μ
+B
+	​
+
+(x))
+
+Code:
+
+difference[key] = min(A[key], 1 - B[key])
+
+Finds difference between sets.
+
+6. Cartesian Product (Fuzzy Relation)
+
+A fuzzy relation is formed using Cartesian product.
+
+Formula:
+
+R(x,y)=min(μ
+A
+	​
+
+(x),μ
+B
+	​
+
+(y))
+
+Code:
+
+value = min(A[a], B[b])
+
+Creates relation matrix.
+
+7. Max-Min Composition
+
+Used to combine two fuzzy relations.
+
+Formula:
+
+T(x,z)=max[min(R(x,y),S(y,z))]
+
+Steps:
+
+Take minimum values
+Then take maximum among them
+
+Code:
+
+values.append(min(relation_R[i][k], relation_S[k][j]))
+composition[i][j] = max(values)
+Sample Output
+Fuzzy Set A: {'x1': 0.2, 'x2': 0.5, 'x3': 0.7}
+Fuzzy Set B: {'x1': 0.6, 'x2': 0.4, 'x3': 0.8}
+
+Union:
+{'x1': 0.6, 'x2': 0.5, 'x3': 0.8}
+
+Intersection:
+{'x1': 0.2, 'x2': 0.4, 'x3': 0.7}
+
+Complement of A:
+{'x1': 0.8, 'x2': 0.5, 'x3': 0.3}
+
+Difference A-B:
+{'x1': 0.2, 'x2': 0.5, 'x3': 0.2}
+
+Max-Min Composition:
+[0.2, 0.2, 0.2]
+[0.5, 0.6, 0.5]
+[0.6, 0.7, 0.6]
+Viva Questions
+What is fuzzy set?
+
+A fuzzy set allows partial membership values between 0 and 1.
+
+What is union in fuzzy set?
+
+Union takes maximum membership value.
+
+What is intersection?
+
+Intersection takes minimum membership value.
+
+What is complement?
+
+Complement is calculated using:
+
+1 − membership value
+What is fuzzy relation?
+
+A relation formed using Cartesian product of fuzzy sets.
+
+What is max-min composition?
+
+It combines two fuzzy relations using minimum and maximum operations.
