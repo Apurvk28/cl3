@@ -1,0 +1,275 @@
+What is Traveling Salesman Problem (TSP)?
+
+Problem Statement:
+
+A salesman must:
+
+visit every city exactly once
+return to starting city
+travel shortest possible distance
+Example
+
+Cities:
+
+A, B, C, D
+
+Possible route:
+
+A → B → C → D → A
+
+Goal:
+
+minimum total distance
+What is Ant Colony Optimization (ACO)?
+
+ACO is an optimization algorithm inspired by:
+
+behavior of real ants
+
+Ants find shortest path using:
+
+pheromone trails
+Real Ant Behavior
+
+Ants:
+
+leave pheromones on path
+shorter paths get stronger pheromone
+more ants follow stronger pheromone
+
+Eventually:
+
+shortest path is discovered
+ACO Working Flow
+Ants Generate Routes
+        ↓
+Evaluate Distance
+        ↓
+Update Pheromones
+        ↓
+Best Paths Get More Pheromones
+        ↓
+Repeat
+        ↓
+Optimal Route Found
+
+Code Explanation Step-by-Step
+STEP 1: Import Libraries
+import random
+import numpy as np
+
+Used for:
+
+random route generation
+matrix operations
+STEP 2: Distance Matrix
+distances = np.array([...])
+
+Stores distance between cities.
+
+Example:
+
+From	To	Distance
+A	B	10
+A	C	15
+STEP 3: ACO Parameters
+Number of Ants
+num_ants = 5
+
+Total ants searching routes.
+
+Number of Iterations
+num_iterations = 10
+
+How many times optimization repeats.
+
+Alpha
+alpha = 1
+
+Controls:
+
+importance of pheromone
+Beta
+beta = 2
+
+Controls:
+
+importance of distance
+
+Higher beta:
+
+shorter paths preferred
+Evaporation
+evaporation = 0.5
+
+Pheromone slowly disappears over time.
+
+Prevents:
+
+stagnation
+STEP 4: Pheromone Matrix
+pheromone = np.ones(...)
+
+Initial pheromone values.
+
+All paths start equally attractive.
+
+STEP 5: Route Distance Function
+def route_distance(route):
+
+Calculates total path distance.
+
+Includes:
+
+return to starting city
+TSP Formula
+
+Total Distance=∑d(i,j)+d(last,start)
+
+STEP 6: Generate Route
+
+Most important function.
+
+def generate_route():
+
+Creates route for one ant.
+
+Probability Formula
+
+P(i,j)=
+∑(τ
+ij
+	​
+
+)
+α
+(η
+ij
+	​
+
+)
+β
+(τ
+ij
+	​
+
+)
+α
+(η
+ij
+	​
+
+)
+β
+	​
+
+
+Where:
+
+τ = pheromone
+η = heuristic value = 1/distance
+Heuristic Value
+1 / distances[current_city][city]
+
+Shorter distance:
+
+higher probability
+
+Roulette Wheel Selection
+r = random.random()
+
+Randomly selects next city based on probabilities.
+
+STEP 7: Main ACO Loop
+for iteration in range(num_iterations):
+
+Optimization repeats multiple times.
+
+Each Ant Creates Route
+route = generate_route()
+
+Every ant searches possible solution.
+
+STEP 8: Pheromone Evaporation
+pheromone *= (1 - evaporation)
+
+Old pheromones decrease.
+
+STEP 9: Pheromone Update
+pheromone[a][b] += 1 / distance
+
+Shorter route:
+
+more pheromone deposited
+STEP 10: Best Route
+best_route
+
+Stores shortest route found.
+
+Sample Output
+Ant Route: [0, 1, 3, 2]
+Distance: 80
+
+===== BEST ROUTE FOUND =====
+Best Route: ['A', 'B', 'D', 'C']
+Shortest Distance: 80
+Why ACO Works Well?
+1. Parallel Search
+
+Multiple ants search simultaneously.
+
+2. Positive Feedback
+
+Good paths get stronger pheromones.
+
+3. Adaptive Optimization
+
+Learns best path gradually.
+
+Applications
+Route optimization
+Network routing
+Scheduling
+Robotics
+Logistics
+Important Terms
+1. Pheromone
+
+Artificial trail value.
+
+2. Ant
+
+Candidate solution generator.
+
+3. Heuristic Information
+
+Distance-based desirability.
+
+4. Evaporation
+
+Reducing old pheromone values.
+
+Viva Questions
+What is Traveling Salesman Problem?
+
+Finding shortest route visiting all cities exactly once.
+What is Ant Colony Optimization?
+Optimization algorithm inspired by ant behavior.
+
+What is pheromone?
+Artificial trail used to guide ants.
+
+Why pheromone evaporation is needed?
+To avoid convergence to bad solutions.
+
+What is heuristic value?
+Inverse of distance.
+
+Why shorter routes get more pheromone?
+Because they represent better solutions.
+
+What are alpha and beta?
+Parameters controlling pheromone and distance importance.
+
+Short Viva Answer
+“This program implements Ant Colony Optimization to solve the Traveling Salesman Problem. Artificial ants generate routes between cities using pheromone trails and heuristic information. Shorter routes receive stronger pheromone updates, helping future ants choose better paths. Over iterations, the algorithm converges toward the shortest possible route.”
